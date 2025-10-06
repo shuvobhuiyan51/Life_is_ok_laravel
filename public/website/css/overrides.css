@@ -1,0 +1,158 @@
+/* Lightweight visual refresh for index.html only.
+   Loaded after main.css to override styles safely. */
+
+:root {
+  --elevation-1: 0 6px 16px rgba(0, 0, 0, 0.08);
+  --elevation-2: 0 10px 24px rgba(0, 0, 0, 0.12);
+  --radius-1: 12px;
+  --radius-2: 18px;
+--brand-gradient: linear-gradient(
+  90deg,
+  #f15822 0%,   /* deep orange */
+  #ffb347 50%,  /* glossy highlight */
+  #f15822 100%  /* deep orange again */
+);
+}
+
+/* Header polish */
+.header--styleTwo {
+  backdrop-filter: saturate(140%) blur(6px);
+  -webkit-backdrop-filter: saturate(140%) blur(6px);
+}
+
+/* Hero refresh */
+.hero.hero--style2 {
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+}
+.hero.hero--style2::before {
+  content: "";
+  position: absolute;
+  inset: -15% -10% 0 -10%;
+  background: radial-gradient(60% 60% at 70% 10%, rgba(14, 124, 255, 0.12) 0%, rgba(14, 124, 255, 0.0) 60%),
+              radial-gradient(50% 50% at 25% 20%, rgba(255, 104, 56, 0.10) 0%, rgba(255, 104, 56, 0.0) 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero__content { position: relative; z-index: 1; }
+
+.hero__title--big {
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(28px, 6vw, 56px);
+}
+
+.hero__topDown__text {
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* Buttons: subtle lift + polish */
+.btn--styleOne {
+  border-radius: var(--radius-1) !important;
+  box-shadow: var(--elevation-1);
+  transform: translateY(0);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.btn--styleOne:hover {
+  box-shadow: var(--elevation-2);
+  transform: translateY(-1px);
+}
+
+/* Cards / features */
+.keyFeatureBlock--style2 {
+  background: #ffffff;
+  border-radius: var(--radius-2);
+  box-shadow: var(--elevation-1);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.keyFeatureBlock--style2:hover {
+  box-shadow: var(--elevation-2);
+  transform: translateY(-4px);
+}
+
+/* Tabs: make them pill-like and clearer */
+.featureTab .nav-tabs .nav-link {
+  border: 0 !important;
+  background: #f6f7fb;
+  color: #262a33;
+  margin-right: 10px;
+  border-radius: 999px;
+  padding: 10px 18px;
+}
+.featureTab .nav-tabs .nav-link.active {
+  background: #0e7cff;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(14, 124, 255, 0.25);
+}
+
+/* Portfolio tiles: round corners + readable overlay */
+.portfolioBlock--style2 .portfolioBlock__figure { position: relative; overflow: hidden; border-radius: var(--radius-2); }
+.portfolioBlock--style2 .portfolioBlock__figure::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 40%;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.3) 100%);
+  pointer-events: none;
+}
+.portfolioBlock--style2 .portfolioBlock__heading a { color: #111827; }
+.portfolioBlock--style2:hover .portfolioBlock__heading a { color: #0e7cff; }
+
+/* Footer tweaks */
+.footer--styleOne .footer__menu a { opacity: .9; }
+.footer--styleOne .footer__menu a:hover { opacity: 1; }
+
+/* Accessibility & misc */
+.footer__newsletter__input {
+  border-radius: var(--radius-1);
+}
+.footer__newsletter__button {
+  border-radius: var(--radius-1);
+}
+
+
+
+@media (max-width: 767.98px) {
+  .hero.hero--style2 { padding-top: 50px; }
+  .keyFeatureBlock--style2 { border-radius: 14px; }
+}
+
+/* ============ Global responsive helpers ============ */
+img { max-width: 100%; height: auto; }
+.header__logo__image { max-width: clamp(140px, 28vw, 216px) !important; height: auto; }
+
+/* Avoid fixed card heights on smaller screens (override inline height) */
+@media (max-width: 991.98px) {
+  .keyFeatureBlock[style] { height: auto !important; }
+}
+
+/* Make big section headings scale better */
+.sectionTitle__big { font-size: clamp(22px, 4.2vw, 40px); line-height: 1.15; }
+.keyFeatureBlock__heading { font-size: clamp(18px, 3.6vw, 24px); }
+.portfolioBlock__heading { font-size: clamp(18px, 3.6vw, 24px); }
+
+/* MVV tabs: allow horizontal scroll on mobile */
+@media (max-width: 767.98px) {
+  .mvvTabs__wrapper { flex-direction: column; }
+  .mvvTabs .nav { flex-wrap: nowrap; overflow-x: auto; gap: 10px; }
+  .mvvTabs .nav .nav-link { white-space: nowrap; }
+}
+
+/* Newsletter form stacks neatly on small screens */
+@media (max-width: 575.98px) {
+  .footer__newsletter__formGroup { display: flex; flex-direction: column; gap: 10px; }
+  .footer__newsletter__input, .footer__newsletter__button { width: 100%; }
+}
+
+/* Portfolio images: allow natural height on small screens */
+@media (max-width: 767.98px) {
+  .portfolio .portfolioBlock__figure__thumb { max-height: none !important; height: auto !important; }
+}
+
+/* (rolled back) gradient-wide heading application */

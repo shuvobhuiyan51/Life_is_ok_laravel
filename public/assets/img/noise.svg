@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <filter id="n" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="3"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="64" height="64" filter="url(#n)" opacity="0.35"/>
+</svg>
